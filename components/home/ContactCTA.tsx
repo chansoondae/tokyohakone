@@ -19,7 +19,7 @@ export function ContactCTA() {
   return (
     <section className="bg-card rounded-2xl border border-line p-4 space-y-4">
       <div>
-        <h2 className="font-serif font-bold text-lg">인솔자 · 쓰루가이드 연락처</h2>
+        <h2 className="font-serif font-bold text-lg">인솔자 연락처</h2>
         <p className="text-sm text-ink-sub mt-1">궁금하신 사항은 언제든 연락해 주세요.</p>
       </div>
       {teamContacts.map((t) => (
@@ -28,7 +28,7 @@ export function ContactCTA() {
           <PhoneButton phone={t.docent.phone} label={`${t.docent.name} ${t.docent.phone}`} />
           <PhoneButton
             phone={t.guide.phone}
-            label={`쓰루가이드 ${t.guide.name} (${t.guide.company}) ${t.guide.phone}`}
+            label={`${t.guide.name} (${t.guide.company}) ${t.guide.phone}`}
           />
         </div>
       ))}
