@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PhoneButton } from "@/components/common/PhoneButton";
-import { ExternalLinkButton } from "@/components/common/ExternalLinkButton";
+import { ContactCTA } from "@/components/home/ContactCTA";
 import { VisitJapanWeb } from "@/components/info/VisitJapanWeb";
 import { pageMetadata } from "@/lib/seo";
 
@@ -38,7 +37,7 @@ const sections = [
   {
     emoji: "📞",
     title: "비상연락처",
-    content: "이용규 도슨트: 010-8879-5441\n채수한 도슨트: 010-7407-1224\n주일 한국대사관: +81-3-3452-7611\n일본 긴급: 110(경찰) / 119(소방·구급)",
+    content: "이용규 도슨트: 010-8879-5441\n쓰루가이드 김성민 (하나투어, 이용규 도슨트팀): 010-6365-0321\n채수한 도슨트: 010-7407-1224\n쓰루가이드 최진성 (하나투어, 채수한 도슨트팀): 010-7450-6874\n주일 한국대사관: +81-3-3452-7611\n일본 긴급: 110(경찰) / 119(소방·구급)",
   },
 ];
 
@@ -56,14 +55,7 @@ export default function InfoPage() {
         <h1 className="font-serif font-bold text-3xl mt-1">여행 정보</h1>
       </header>
 
-      <section className="bg-card rounded-2xl border border-line p-4 space-y-3">
-        <h2 className="font-serif font-bold text-lg">인솔자 연락처</h2>
-        <div className="flex flex-col gap-2.5">
-          <PhoneButton phone="010-8879-5441" label="이용규 도슨트 010-8879-5441" />
-          <PhoneButton phone="010-7407-1224" label="채수한 도슨트 010-7407-1224" />
-          <ExternalLinkButton href="http://pf.kakao.com/_gIxlNb/chat" label="카카오채널 아트프렌즈" />
-        </div>
-      </section>
+      <ContactCTA />
 
       <VisitJapanWeb />
 

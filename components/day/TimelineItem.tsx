@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Bus, MapPin, Plane, Utensils } from "lucide-react";
+import { Bus, ChevronDown, MapPin, Plane, Utensils } from "lucide-react";
 import { GoogleMapsButton } from "@/components/common/GoogleMapsButton";
 import { docents, type Spot } from "@/lib/itinerary";
 
@@ -41,6 +41,37 @@ function Rail({ time, dot, isLast, children }: {
       </div>
       <div className={isLast ? "" : "pb-6"}>{children}</div>
     </div>
+  );
+}
+
+// 자유식 추천 식당 목록 (접었다 펼치기)
+function RestaurantList({ title, items }: NonNullable<Spot["restaurants"]>) {
+  return (
+    <details className="group mt-2 rounded-2xl border border-line bg-card">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
+        <span>{title} <span className="font-medium text-ink-faint">({items.length}곳)</span></span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-ink-faint transition group-open:rotate-180" />
+      </summary>
+      <ol className="divide-y divide-line border-t border-line">
+        {items.map((r, i) => (
+          <li key={r.name} className="space-y-2 px-4 py-4">
+            <div>
+              <h4 className="font-bold text-base leading-snug">
+                <span className="tabular text-accent mr-1.5">{i + 1}.</span>
+                {r.name}
+              </h4>
+              <p className="mt-1 flex items-start gap-1.5 text-xs text-ink-faint">
+                <MapPin className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                <span>{r.location}</span>
+              </p>
+            </div>
+            <p className="text-sm text-ink-sub leading-relaxed whitespace-pre-line">{r.description}</p>
+            {r.tip && <p className="rounded-lg bg-paper px-3 py-2 text-sm font-medium">💡 {r.tip}</p>}
+            <GoogleMapsButton url={r.mapsUrl} />
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }
 
@@ -87,6 +118,7 @@ export function TimelineItem({ spot, hasImage, isLast }: Props) {
             <GoogleMapsButton url={spot.mapsUrl} />
           </div>
         )}
+        {spot.restaurants && <RestaurantList {...spot.restaurants} />}
       </Rail>
     );
   }
