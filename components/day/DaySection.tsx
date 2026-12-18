@@ -6,7 +6,7 @@ import type { Day } from "@/lib/itinerary";
 
 export function DaySection({ day }: { day: Day }) {
   return (
-    <section id={`day-${day.dayNumber}`} className="scroll-mt-32 space-y-8">
+    <section id={`day-${day.dayNumber}`} className="scroll-mt-[calc(56px+4.5rem)] space-y-8">
       <DayHeader
         dayNumber={day.dayNumber}
         date={day.date}

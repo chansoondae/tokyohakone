@@ -1,57 +1,22 @@
 "use client";
-import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useDismiss } from "@/components/common/useDismiss";
 import { useFontSize } from "@/components/FontSizeProvider";
-import { Minus, Plus, Printer } from "lucide-react";
 
+// 상단 바는 글자 크기 설정과 무관하게 늘 같은 크기이도록 모두 px로 적습니다.
 const stepButton =
-  "h-11 flex-1 rounded-xl border border-line flex items-center justify-center text-ink-sub active:bg-paper disabled:text-line";
+  "flex h-[44px] w-[40px] items-center justify-center rounded-full font-bold text-ink-sub transition active:bg-line disabled:text-ink-faint/40";
 
-// 글자 크기 · 인쇄를 모아 둔 보기 설정
-function ViewMenu() {
+function FontSizeButtons() {
   const { step, increase, decrease } = useFontSize();
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-
-  const close = useCallback(() => setOpen(false), []);
-  useDismiss(root, open, close);
-
   return (
-    <div ref={root} className="relative shrink-0">
-      <button
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-label="글자 크기 · 인쇄"
-        className={`h-11 w-11 rounded-full flex items-center justify-center font-bold transition ${
-          open ? "bg-line text-ink" : "text-ink-sub active:bg-line"
-        }`}
-      >
-        <span aria-hidden><span className="text-xs">가</span><span className="text-lg">가</span></span>
+    <div role="group" aria-label="글자 크기" className="flex shrink-0">
+      <button onClick={decrease} disabled={step === 0} className={stepButton} aria-label="글자 작게">
+        <span className="text-[14px]" aria-hidden>가−</span>
       </button>
-      {open && (
-        <div className="absolute right-0 top-full mt-2 w-52 space-y-3 rounded-2xl border border-line bg-card p-3 shadow-lg">
-          <div>
-            <p className="mb-1.5 text-xs text-ink-faint">글자 크기</p>
-            <div className="flex gap-2">
-              <button onClick={decrease} disabled={step === 0} className={stepButton} aria-label="글자 작게">
-                <Minus className="h-4 w-4" />
-              </button>
-              <button onClick={increase} disabled={step === 4} className={stepButton} aria-label="글자 크게">
-                <Plus className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-          <button
-            onClick={() => window.print()}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-line text-sm font-bold text-ink-sub active:bg-paper"
-          >
-            <Printer className="h-4 w-4" />
-            인쇄 / PDF 저장
-          </button>
-        </div>
-      )}
+      <button onClick={increase} disabled={step === 4} className={stepButton} aria-label="글자 크게">
+        <span className="text-[18px]" aria-hidden>가+</span>
+      </button>
     </div>
   );
 }
@@ -65,11 +30,11 @@ export function TopBar({ tours }: Props) {
   const current = tours.find((t) => t.path === pathname)?.path ?? "/";
 
   return (
-    <header className="no-print fixed top-0 left-0 right-0 z-50 bg-paper/90 backdrop-blur-md border-b border-line h-14">
-      <div className="max-w-lg mx-auto h-full flex items-center gap-2 pl-4 pr-2">
-        <Link href={current} aria-label="도쿄 하코네 아트 투어, 맨 위로" className="flex min-h-11 shrink-0 items-center">
+    <header className="no-print fixed top-0 left-0 right-0 z-50 bg-paper/90 backdrop-blur-md border-b border-line h-[56px]">
+      <div className="max-w-[512px] mx-auto h-full flex items-center gap-[8px] pl-[16px] pr-[6px]">
+        <Link href={current} aria-label="도쿄 하코네 아트 투어, 맨 위로" className="flex min-h-[44px] shrink-0 items-center">
           {/* 해 · 후지산 · 수평선 — 히어로 풍경을 줄인 인장 */}
-          <svg viewBox="0 0 32 32" className="w-8 h-8 shrink-0 rounded-lg" aria-hidden>
+          <svg viewBox="0 0 32 32" className="w-[32px] h-[32px] shrink-0 rounded-[8px]" aria-hidden>
             <rect width="32" height="32" fill="var(--color-night)" />
             <circle cx="23" cy="9.5" r="3" fill="var(--color-sun)" />
             <path d="M5 22 L14 13.5 Q16 11.8 18 13.5 L27 22 Z" fill="#4a6191" />
@@ -79,7 +44,7 @@ export function TopBar({ tours }: Props) {
           </svg>
         </Link>
 
-        <div role="navigation" aria-label="투어 선택" className="grid h-11 min-w-0 flex-1 grid-cols-2 rounded-xl bg-line/60 p-0.5">
+        <div role="navigation" aria-label="투어 선택" className="grid h-[44px] min-w-0 flex-1 grid-cols-2 rounded-[12px] bg-line/60 p-[2px]">
           {tours.map((t) => {
             const active = t.path === current;
             return (
@@ -87,18 +52,18 @@ export function TopBar({ tours }: Props) {
                 key={t.path}
                 href={t.path}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-w-0 flex-col items-center justify-center rounded-[0.65rem] px-1 leading-tight transition ${
+                className={`flex min-w-0 flex-col items-center justify-center rounded-[10px] px-[4px] leading-tight transition ${
                   active ? "bg-card text-accent shadow-sm" : "text-ink-sub"
                 }`}
               >
-                <span className="text-sm font-bold whitespace-nowrap">{t.nights}</span>
+                <span className="text-[14px] font-bold whitespace-nowrap">{t.nights}</span>
                 <span className="max-w-full truncate text-[11px] font-medium">{t.leaderShort}</span>
               </Link>
             );
           })}
         </div>
 
-        <ViewMenu />
+        <FontSizeButtons />
       </div>
     </header>
   );

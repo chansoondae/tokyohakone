@@ -11,8 +11,8 @@ export function SectionNav({ items }: Props) {
 
   useEffect(() => {
     const update = () => {
-      // scroll-mt-32(8rem)로 이동한 구역이 바로 선택되도록 조금 더 아래를 기준으로 삼습니다.
-      const line = 9 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      // 구역의 scroll-mt(상단 바 56px + 4.5rem)보다 조금 아래를 기준으로 삼아, 이동한 구역이 바로 선택되게 합니다.
+      const line = 56 + 5.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const passed = items.filter(({ id }) => {
         const el = document.getElementById(id);
         return el && el.getBoundingClientRect().top <= line;
@@ -29,7 +29,7 @@ export function SectionNav({ items }: Props) {
   }, [items]);
 
   return (
-    <nav aria-label="일정 바로가기" className="sticky top-14 z-40 -mx-4 border-y border-line bg-paper/95 backdrop-blur-md">
+    <nav aria-label="일정 바로가기" className="sticky top-[56px] z-40 -mx-4 border-y border-line bg-paper/95 backdrop-blur-md">
       <div className="flex px-2">
         {items.map(({ id, label, sub }) => {
           const current = active === id;

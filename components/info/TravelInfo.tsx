@@ -1,3 +1,4 @@
+import { RefundPolicy } from "@/components/info/RefundPolicy";
 import { VisitJapanWeb } from "@/components/info/VisitJapanWeb";
 import type { Tour } from "@/lib/tours";
 
@@ -45,7 +46,7 @@ const getSections = (tour: Tour) => [
 
 export function TravelInfo({ tour }: { tour: Tour }) {
   return (
-    <section id="info" className="scroll-mt-32 space-y-6">
+    <section id="info" className="scroll-mt-[calc(56px+4.5rem)] space-y-6">
       <div>
         <p className="text-xs font-bold tracking-[0.2em] text-accent">TRAVEL INFO</p>
         <h2 className="font-serif font-bold text-3xl mt-1">여행 정보</h2>
@@ -64,6 +65,8 @@ export function TravelInfo({ tour }: { tour: Tour }) {
           </div>
         ))}
       </div>
+
+      <RefundPolicy />
     </section>
   );
 }
