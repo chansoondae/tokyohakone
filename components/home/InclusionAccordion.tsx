@@ -1,8 +1,5 @@
 import { Check, X } from "lucide-react";
 
-const included = ["국제 항공권 (인천 ↔ 나리타)", "숙박 3박", "전용차량 이용", "미술관 입장료", "일정표상 식사", "여행자보험", "TAX 포함"];
-const excluded = ["매너팁", "개인 쇼핑비"];
-
 function Section({ title, items, included }: { title: string; items: string[]; included: boolean }) {
   const Icon = included ? Check : X;
   return (
@@ -20,7 +17,7 @@ function Section({ title, items, included }: { title: string; items: string[]; i
   );
 }
 
-export function InclusionAccordion() {
+export function InclusionAccordion({ included, excluded }: { included: string[]; excluded: string[] }) {
   return (
     <section className="bg-card rounded-2xl border border-line p-4">
       <h2 className="font-serif font-bold text-lg mb-4">포함 · 불포함</h2>

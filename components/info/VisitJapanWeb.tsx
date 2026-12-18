@@ -3,12 +3,12 @@ import { useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 
 const fields = [
-  { label: "우편번호", value: "171-8505" },
-  { label: "도도부현", value: "TOKYO" },
-  { label: "시구정촌명", value: "TOSHIMA-KU" },
-  { label: "이후의 주소", value: "1-6-1 NISHIIKEBUKURO" },
-  { label: "호텔명", value: "HOTEL METROPOLITAN TOKYO IKEBUKURO" },
-  { label: "전화번호", value: "81339801111" },
+  { label: "우편번호", value: "105-8560" },
+  { label: "도도부현", value: "TOKYO TO" },
+  { label: "시구정촌명", value: "MINATO KU" },
+  { label: "이후의 주소", value: "3 CHOME-3-1 SHIBAKOEN" },
+  { label: "호텔명", value: "TOKYO PRINCE HOTEL" },
+  { label: "전화번호", value: "81334321111" },
 ];
 
 const steps = [
@@ -16,7 +16,7 @@ const steps = [
   "본인 정보(여권)를 등록합니다.",
   "입국·귀국 예정을 등록합니다. 도착 항공편과 일본 내 연락처를 입력합니다.",
   "입국심사 · 세관신고 정보를 입력하면 QR코드가 발급됩니다.",
-  "나리타 공항 입국심사와 세관에서 QR코드를 보여 주세요.",
+  "일본 공항 입국심사와 세관에서 QR코드를 보여 주세요.",
 ];
 
 function CopyRow({ label, value }: { label: string; value: string }) {
@@ -75,7 +75,7 @@ export function VisitJapanWeb() {
 
       <div>
         <h3 className="text-sm font-bold">일본 내 연락처 입력값</h3>
-        <p className="text-xs text-ink-faint mt-0.5">호텔 메트로폴리탄 이케부쿠로 기준 · 누르면 복사됩니다</p>
+        <p className="text-xs text-ink-faint mt-0.5">도쿄 프린스 호텔 기준 · 누르면 복사됩니다</p>
         <div className="mt-2 rounded-xl border border-line divide-y divide-line overflow-hidden">
           {fields.map((f) => (
             <CopyRow key={f.label} {...f} />
@@ -94,7 +94,7 @@ export function VisitJapanWeb() {
           <ExternalLink className="h-4 w-4" />
         </a>
         <a
-          href="https://cafe.naver.com/amateurmagician/95497"
+          href="https://cafe.naver.com/amateurmagician/90247"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 min-h-[52px] rounded-2xl border border-ink/15 bg-card text-ink font-bold text-sm active:scale-[0.98] transition"

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * 수평선 (Horizon) — 도쿄에서 하코네로, 12월의 바다와 산
+ * 수평선 (Horizon) — 도쿄에서 하코네로, 겨울의 바다와 산
  * 쪽빛(藍) 남색을 주조색으로, 송림의 초록을 이동·교통에,
  * 주홍 해(朱)는 인장·해 같은 작은 포인트에만 씁니다.
  * 본문 글자는 모두 흰 배경 기준 WCAG AA(4.5:1) 이상입니다.
@@ -25,6 +25,12 @@
   --font-serif: var(--font-noto-serif), "AppleMyungjo", serif;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 * {
   -webkit-tap-highlight-color: transparent;
 }
@@ -35,6 +41,7 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   word-break: keep-all;
+  overflow-wrap: anywhere; /* 띄어쓰기 없는 일본어 주소가 화면을 넘지 않도록 */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -43,7 +50,7 @@ body {
 }
 
 @media print {
-  header, nav, .no-print {
+  nav, .no-print {
     display: none !important;
   }
   body {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BedDouble } from "lucide-react";
+import type { ImageSize } from "@/lib/image-size";
 import { GoogleMapsButton } from "@/components/common/GoogleMapsButton";
 
 interface Props {
@@ -9,9 +10,10 @@ interface Props {
   accommodation: string;
   hotelMapsUrl: string;
   hotelImagePath?: string;
+  hotelImageSize?: ImageSize;
 }
 
-export function MealInfo({ breakfast, lunch, dinner, accommodation, hotelMapsUrl, hotelImagePath }: Props) {
+export function MealInfo({ breakfast, lunch, dinner, accommodation, hotelMapsUrl, hotelImagePath, hotelImageSize }: Props) {
   const meals = [
     { label: "조식", value: breakfast },
     { label: "중식", value: lunch },
@@ -30,12 +32,12 @@ export function MealInfo({ breakfast, lunch, dinner, accommodation, hotelMapsUrl
           </div>
         ))}
       </dl>
-      {!returning && hotelImagePath && (
+      {!returning && hotelImagePath && hotelImageSize && (
         <Image
           src={hotelImagePath}
           alt={accommodation}
-          width={0}
-          height={0}
+          width={hotelImageSize.width}
+          height={hotelImageSize.height}
           sizes="(max-width: 512px) 100vw, 512px"
           className="block w-full h-auto"
         />

@@ -1,8 +1,8 @@
 import { Mic } from "lucide-react";
+import type { Tour } from "@/lib/tours";
 
-const exhibitions = ["오르세", "루브르", "터너", "신시내티", "알베르 마르케", "고흐 〈해바라기〉", "에노우라 측후소", "쿠사마 야요이 뮤지엄", "폴라 미술관"];
 
-// 에노우라 측후소(스기모토 히로시의 수평선)와 하코네 너머 후지산을 모티프로 한 풍경
+// 바다의 수평선과 하코네 너머 후지산을 모티프로 한 풍경
 function Horizon() {
   return (
     <svg viewBox="0 0 400 130" className="block w-full h-auto" aria-hidden>
@@ -22,29 +22,29 @@ function Horizon() {
   );
 }
 
-export function HeroBanner() {
+export function HeroBanner({ tour }: { tour: Tour }) {
   return (
     <section className="overflow-hidden rounded-3xl bg-night text-white">
       <div className="px-6 pt-8 bg-gradient-to-b from-[#2a3d63] to-night">
-        <p className="text-xs font-bold tracking-[0.2em] text-white/70">ART FRIENDS · DOCENT ART TOUR 2026</p>
+        <p className="text-xs font-bold tracking-[0.2em] text-white/70">ART FRIENDS · DOCENT ART TOUR 2027</p>
         <h1 className="font-serif font-bold text-[2rem] leading-tight mt-4">
-          도슨트와 함께하는<br />도쿄 · 하코네<br />미술관 여행
+          {tour.headline}<br />도쿄 · 하코네<br />미술관 여행
         </h1>
         <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm">
           <Mic className="h-4 w-4 text-sun-soft" aria-hidden />
-          <span><strong className="font-bold">이용규 · 채수한 도슨트</strong> 동행 해설</span>
+          <span><strong className="font-bold">{tour.leader}</strong> 동행 해설</span>
         </p>
         <p className="tabular mt-4 text-sm text-white/85">
-          목 — 일 · 3박 4일
+          {tour.period} · {tour.nights}
         </p>
       </div>
 
       <Horizon />
 
       <div className="bg-[#16213a] px-6 pb-7 pt-1">
-        <p className="text-xs text-white/65 mb-2">이번 여행의 미술관 · 특별전</p>
+        <p className="text-xs text-white/65 mb-2">이번 여행의 특별전 · 공연</p>
         <ul className="flex flex-wrap gap-1.5">
-          {exhibitions.map((e) => (
+          {tour.exhibitions.map((e) => (
             <li key={e} className="text-xs font-medium px-2.5 py-1 rounded-full border border-white/15 bg-white/[0.06] text-white/90">
               {e}
             </li>

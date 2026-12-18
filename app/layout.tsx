@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import { pageMetadata, siteName } from "@/lib/seo";
+import { tours } from "@/lib/tours";
 import { TopBar } from "@/components/layout/TopBar";
-import { BottomNav } from "@/components/layout/BottomNav";
 import { FontSizeProvider } from "@/components/FontSizeProvider";
 
 const notoSans = Noto_Sans_KR({
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: homeTitle,
     description:
-      "오르세 · 루브르 · 터너 특별전부터 에노우라 측후소, 하코네 폴라 미술관까지. 목~일 3박 4일, 아트프렌즈 ART FRIENDS와 함께하는 미술관 여행 일정표입니다.",
+      "오르세 · 터너 · 한스 하케 특별전과 임윤찬 협연, 하코네 폴라 미술관까지. 2027년 2월 12일(금)~15일(월) 3박 4일, 아트프렌즈 ART FRIENDS와 함께하는 미술관 여행 일정표입니다.",
     path: "/",
   }),
   title: { default: homeTitle, template: `%s | ${siteName}` },
@@ -51,15 +51,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko" className={`${notoSans.variable} ${notoSerif.variable}`}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${notoSans.variable} ${notoSerif.variable}`}>
       <body className="min-h-screen flex flex-col">
         <FontSizeProvider>
           <div className="max-w-lg mx-auto w-full relative">
-            <TopBar />
-            <main className="flex-1 pb-24 pt-14">
+            <TopBar tours={tours.map(({ path, nights, leaderShort }) => ({ path, nights, leaderShort }))} />
+            <main className="flex-1 pb-10 pt-14">
               {children}
             </main>
-            <BottomNav />
           </div>
         </FontSizeProvider>
       </body>
