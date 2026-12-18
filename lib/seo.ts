@@ -2,20 +2,15 @@ import type { Metadata } from "next";
 
 export const siteName = "도쿄 하코네 아트 투어";
 
-const ogImage = {
-  url: "/og.jpg",
-  width: 1200,
-  height: 843,
-  alt: "오르세 미술관전 · 터너전 포스터 — 도쿄 하코네 아트 투어",
-};
-
 // Child pages that set openGraph/twitter replace the parent's object entirely,
 // so every page builds its tags through this helper to keep the shared image.
-export function pageMetadata({ title, description, path }: {
+export function pageMetadata({ title, description, path, image }: {
   title: string;
   description: string;
   path: string;
+  image: { url: string; alt: string }; // 1200×630
 }): Metadata {
+  const ogImage = { ...image, width: 1200, height: 630 };
   const shareTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
   return {
     title,

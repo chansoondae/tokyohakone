@@ -22,7 +22,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
 
-const homeTitle = `${siteName} | 3박 4일`;
+const homeTitle = `이용규 · 채수한 도슨트와 3박 4일 | ${siteName}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     description:
       "오르세 · 터너 · 한스 하케 특별전과 임윤찬 협연, 하코네 폴라 미술관까지. 2027년 2월 12일(금)~15일(월) 3박 4일, 아트프렌즈 ART FRIENDS와 함께하는 미술관 여행 일정표입니다.",
     path: "/",
+    image: { url: "/og-3n4d.jpg", alt: "도슨트와 함께하는 도쿄 · 하코네 미술관 여행 — 이용규 · 채수한 도슨트, 2027년 2월 12일~15일 3박 4일" },
   }),
   title: { default: homeTitle, template: `%s | ${siteName}` },
   icons: {

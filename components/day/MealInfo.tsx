@@ -38,7 +38,7 @@ export function MealInfo({ breakfast, lunch, dinner, accommodation, hotelMapsUrl
           alt={accommodation}
           width={hotelImageSize.width}
           height={hotelImageSize.height}
-          sizes="(max-width: 512px) 100vw, 512px"
+          sizes="(max-width: 512px) calc(100vw - 34px), 478px"
           className="block w-full h-auto"
         />
       )}

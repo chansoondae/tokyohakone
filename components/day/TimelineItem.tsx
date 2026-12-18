@@ -25,6 +25,9 @@ const kindColor = {
   free: "text-moss",
 } as const;
 
+// 사진이 실제로 표시되는 폭: 화면 폭에서 좌우 여백과 시간 칸을 뺀 값
+const CARD_SIZES = "(max-width: 512px) calc(100vw - 114px), 398px";
+
 function Rail({ time, dot, isLast, children }: {
   time: string;
   dot: "major" | "minor";
@@ -136,7 +139,7 @@ function DocentTeam({ id }: { id: NonNullable<Spot["docent"]> }) {
         alt={d.profileAlt}
         width={1169}
         height={364}
-        sizes="(max-width: 512px) 100vw, 512px"
+        sizes={CARD_SIZES}
         className="block w-full h-auto rounded-lg"
       />
     </div>
@@ -157,7 +160,7 @@ export function TimelineItem({ spot, imageSize, isLast }: Props) {
             alt={spot.name}
             width={imageSize.width}
             height={imageSize.height}
-            sizes="(max-width: 512px) 100vw, 512px"
+            sizes={CARD_SIZES}
             className="mt-2 block w-full h-auto rounded-xl"
           />
         )}
@@ -170,7 +173,7 @@ export function TimelineItem({ spot, imageSize, isLast }: Props) {
                 alt={g.alt}
                 width={800}
                 height={800}
-                sizes="(max-width: 512px) 50vw, 256px"
+                sizes="(max-width: 512px) calc(50vw - 60px), 196px"
                 className="block w-full aspect-square object-cover rounded-xl"
               />
             ))}
@@ -215,7 +218,7 @@ export function TimelineItem({ spot, imageSize, isLast }: Props) {
             alt={spot.exhibition ? `${spot.name} ${spot.exhibition}` : spot.name}
             width={imageSize.width}
             height={imageSize.height}
-            sizes="(max-width: 512px) 100vw, 512px"
+            sizes={CARD_SIZES}
             className="block w-full h-auto"
           />
         )}
@@ -261,7 +264,7 @@ export function TimelineItem({ spot, imageSize, isLast }: Props) {
                 alt={f.alt}
                 width={f.width}
                 height={f.height}
-                sizes="(max-width: 512px) 100vw, 512px"
+                sizes={CARD_SIZES}
                 className="block w-full h-auto rounded-lg border border-line"
               />
               <figcaption className="mt-1.5 text-xs text-ink-faint leading-relaxed">{f.caption}</figcaption>

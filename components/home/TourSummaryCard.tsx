@@ -46,7 +46,7 @@ export function TourSummaryCard({ tour }: { tour: Tour }) {
             alt={p.alt}
             width={1169}
             height={364}
-            sizes="(max-width: 512px) 100vw, 512px"
+            sizes="(max-width: 512px) calc(100vw - 66px), 446px"
             className="block w-full h-auto rounded-lg"
           />
         ))}
