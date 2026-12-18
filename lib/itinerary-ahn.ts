@@ -63,7 +63,7 @@ export const ahnDays: Day[] = [
     summary: ["하네다 공항", "도쿄도 미술관 오르세전", "임윤찬 베토벤 협주곡 2번"],
     breakfast: "불포함",
     lunch: "자유식",
-    dinner: "포함",
+    dinner: "오토오토 와규 스테이크",
     ...TOKYO_HOTEL,
     spots: [
       {
@@ -84,7 +84,7 @@ export const ahnDays: Day[] = [
       },
       { kind: "meal", time: "13:00", name: "점심식사 · 자유식", restaurants: uenoLunch },
       shared("도쿄도 미술관", "14:30"),
-      { kind: "meal", time: "17:30", name: "저녁식사" },
+      { ...shared("점심식사 · 오토오토 우에노 뱀부가든 (와규 스테이크)", "17:00"), name: "저녁식사 · 오토오토 우에노 뱀부가든 (와규 스테이크)" },
       shared("NHK홀", "19:00"),
       { kind: "move", time: "21:00", name: "호텔로 이동 · 체크인", description: "도쿄 프린스 호텔" },
     ],
