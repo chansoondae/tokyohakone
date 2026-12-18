@@ -56,7 +56,7 @@ export default function RootLayout({
         <FontSizeProvider>
           <div className="max-w-lg mx-auto w-full relative">
             <TopBar tours={tours.map(({ path, nights, leaderShort }) => ({ path, nights, leaderShort }))} />
-            <main className="flex-1 pb-10 pt-14">
+            <main className="flex-1 pb-20 pt-14">
               {children}
             </main>
           </div>

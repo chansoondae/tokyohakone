@@ -5,7 +5,7 @@ import { Calendar, User, Bus, Hotel, PlaneTakeoff } from "lucide-react";
 export function TourSummaryCard({ tour }: { tour: Tour }) {
   const items = [
     { icon: Calendar, label: "기간", value: `${tour.period} · ${tour.nights}` },
-    { icon: User, label: "인솔자", value: tour.leader },
+    { icon: User, label: "인솔자", value: tour.escort },
     { icon: Bus, label: "교통편", value: "전용버스" },
     { icon: Hotel, label: "숙소", value: tour.hotel },
   ];

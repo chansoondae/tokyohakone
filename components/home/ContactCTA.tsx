@@ -1,5 +1,6 @@
 import { PhoneButton } from "@/components/common/PhoneButton";
 import { ExternalLinkButton } from "@/components/common/ExternalLinkButton";
+import { KAKAO_CHANNEL_URL } from "@/lib/contact";
 import type { Tour } from "@/lib/tours";
 
 export function ContactCTA({ tour }: { tour: Tour }) {
@@ -12,7 +13,7 @@ export function ContactCTA({ tour }: { tour: Tour }) {
       {tour.contacts.map((c) => (
         <PhoneButton key={c.phone} phone={c.phone} label={`${c.name} ${c.phone}`} />
       ))}
-      <ExternalLinkButton href="http://pf.kakao.com/_gIxlNb/chat" label="카카오채널 아트프렌즈" />
+      <ExternalLinkButton href={KAKAO_CHANNEL_URL} label="카카오채널 아트프렌즈" />
     </section>
   );
 }

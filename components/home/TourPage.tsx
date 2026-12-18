@@ -5,6 +5,7 @@ import { InclusionAccordion } from "@/components/home/InclusionAccordion";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { DaySection } from "@/components/day/DaySection";
 import { TravelInfo } from "@/components/info/TravelInfo";
+import { ContactFab } from "@/components/layout/ContactFab";
 import { SectionNav } from "@/components/layout/SectionNav";
 import type { Day } from "@/lib/itinerary";
 import type { Tour } from "@/lib/tours";
@@ -51,6 +52,7 @@ export function TourPage({ tour }: { tour: Tour }) {
       </div>
 
       <ContactCTA tour={tour} />
+      <ContactFab contacts={tour.contacts} />
     </div>
   );
 }

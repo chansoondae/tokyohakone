@@ -121,7 +121,7 @@ export const ahnDays: Day[] = [
     transport: "🚌 전용차량 이동 · ✈️ 19:50 하네다 출발",
     summary: ["도쿄 후지 미술관 르누아르전", "국립서양미술관 터너전", "하네다 공항"],
     breakfast: "호텔식",
-    lunch: "포함",
+    lunch: "간코 우에노 와정식",
     dinner: "불포함",
     accommodation: "귀국",
     hotelMapsUrl: "",
@@ -129,7 +129,7 @@ export const ahnDays: Day[] = [
       TOKYO_BREAKFAST,
       { kind: "move", time: "09:00", name: "호텔 출발" },
       shared("도쿄 후지 미술관", "10:00"),
-      { kind: "meal", time: "13:00", name: "점심식사" },
+      { ...shared("저녁식사 · 간코 우에노 본점 (와정식)", "13:00"), name: "점심식사 · 간코 우에노 본점 (와정식)" },
       shared("국립서양미술관", "14:00"),
       { kind: "move", time: "16:30", name: "하네다 공항으로 출발", description: "터너전 관람 후 출발 전까지 자유시간" },
       {

@@ -28,11 +28,11 @@ export function HeroBanner({ tour }: { tour: Tour }) {
       <div className="px-6 pt-8 bg-gradient-to-b from-[#2a3d63] to-night">
         <p className="text-xs font-bold tracking-[0.2em] text-white/70">ART FRIENDS · DOCENT ART TOUR 2027</p>
         <h1 className="font-serif font-bold text-[2rem] leading-tight mt-4">
-          {tour.headline}<br />도쿄 · 하코네<br />미술관 여행
+          <span className="text-gold">{tour.guideTitle}</span>와 함께하는<br />도쿄 · 하코네<br />미술관 여행
         </h1>
         <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm">
           <Mic className="h-4 w-4 text-sun-soft" aria-hidden />
-          <span><strong className="font-bold">{tour.leader}</strong> 동행 해설</span>
+          <span><strong className="font-bold"><span className="text-gold">{tour.leaderShort}</span> {tour.guideTitle}</strong> 동행 해설</span>
         </p>
         <p className="tabular mt-4 text-sm text-white/85">
           {tour.period} · {tour.nights}

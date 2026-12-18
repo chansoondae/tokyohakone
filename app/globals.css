@@ -19,6 +19,7 @@
   --color-moss-soft: #e5eee9;
   --color-sun: #c24e2c;        /* 주홍 해 · 인장 */
   --color-sun-soft: #f6e6df;
+  --color-gold: #ffd54a;       /* 배너 제목 강조 (어두운 배경 전용) */
   --color-night: #1e2b45;      /* 히어로 밤하늘 */
 
   --font-sans: var(--font-noto-sans), "Apple SD Gothic Neo", system-ui, sans-serif;
